@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-amenominaka-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiAmenominaka",
+  "ontologySha256": "60a304fd8658a601ad17574b60e35d5bfde0b01f792983c92d8c48eaafb48281",
+  "ontologyMetadataSha256": "608743e23abdb6a410442c95376803e07d8b5d118425d74b7e02ec91ff6acba4",
+  "sdkTreeSha256": "33580a9fe43580eeed947e4652d79d12245f9b2911406957a3a879f8ac1ca05b",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "999f9bbab675fcdcd5f40cc9350760b80f7210b5c0a417770512db3c5215dd1e"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "5e0c1554bbd51b9bd5b7efa129fd9156c67baf3222e1ef869dfb9004eea55aff"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "3f213894aebdd1ba5dd1002abc47ca6d0256fe846ee984e1ed9bbc005ac886a2"
+    },
+    {
+      "path": "sdk/ontology/actions/activateRenderPipeline.ts",
+      "sha256": "bc70eb6e9172f64a0403919e930a075f3cf7f1953ac39dfb50c6ba0304613721"
+    },
+    {
+      "path": "sdk/ontology/actions/composeScene.ts",
+      "sha256": "0fa24d09f811036ec372f740fbb0e60d8ad09af350930486138a43617e483c8a"
+    },
+    {
+      "path": "sdk/ontology/actions/exportSceneArtifact.ts",
+      "sha256": "e470c7295e7425bbbfe36e082364a44289901a1526b74123623b18dcb3fb5f4b"
+    },
+    {
+      "path": "sdk/ontology/actions/recordCameraTimeline.ts",
+      "sha256": "af9c130d51613777ea6398989c976ef2144b04b0c4c545331eeb2ea99733eda4"
+    },
+    {
+      "path": "sdk/ontology/actions/registerExtensionModule.ts",
+      "sha256": "78daea1b6fed6942ff4f4132524abff655fb5014d39c65111f651ac6b081c253"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "fd5c9d83e9e9c44551123669394adae488faac22d2d8c73745f0ae77d6f4106e"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "8d94006dc02742168173de54d1e9cea0c560dd787368d1aff94b8d2912266609"
+    },
+    {
+      "path": "sdk/ontology/objects/AmenominakaProject.ts",
+      "sha256": "7787b1737512590aad5f1ce78409e5ca8ac495b2ede7c4b74275d7253d9ce9c1"
+    },
+    {
+      "path": "sdk/ontology/objects/CameraTimeline.ts",
+      "sha256": "160da958f0c54d7cfc632548949564dcac30349a1cdd0c8f878cd92ab7491f68"
+    },
+    {
+      "path": "sdk/ontology/objects/ExportArtifact.ts",
+      "sha256": "b5006cb77cb0088a25351f4acdecad2a29304f447cb97248520ad25185a4b6fd"
+    },
+    {
+      "path": "sdk/ontology/objects/ExtensionModule.ts",
+      "sha256": "59898a3938c243a10e148ac1b55f252f3c895a21380f038076fe9f85aa4de6ec"
+    },
+    {
+      "path": "sdk/ontology/objects/RenderPipeline.ts",
+      "sha256": "b41bb6058f4336c4fcbd8ce69337c667b4414048963535aa26b82e3af7f90a7f"
+    },
+    {
+      "path": "sdk/ontology/objects/SceneComposition.ts",
+      "sha256": "108bc1cd04ab41192729f5ccad45af58bd15d41ed05adc433226439c97b893db"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
