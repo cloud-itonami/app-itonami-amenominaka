@@ -17,16 +17,19 @@ import type {
 
 export namespace ExtensionModule {
   export type PropertyKeys =
-    | 'adrReference'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
+    | 'isLoaded'
     | 'loadOrder'
-    | 'milestoneTag'
-    | 'moduleNamespace'
+    | 'moduleName'
+    | 'moduleVersion'
+    | 'ontologyVerificationState'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -38,9 +41,9 @@ export namespace ExtensionModule {
     /**
      *   property status: active
      *
-     *   display name: 'AdrReference'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly adrReference: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,9 +77,9 @@ export namespace ExtensionModule {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'IsLoaded'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly isLoaded: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +89,33 @@ export namespace ExtensionModule {
     /**
      *   property status: active
      *
-     *   display name: 'MilestoneTag'
+     *   display name: 'ModuleName'
      */
-    readonly milestoneTag: $PropType['string'] | undefined;
+    readonly moduleName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ModuleNamespace'
+     *   display name: 'ModuleVersion'
      */
-    readonly moduleNamespace: $PropType['string'] | undefined;
+    readonly moduleVersion: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegisteredAt'
+     */
+    readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface ExtensionModule extends $ObjectTypeDefinition {
     strictProps: ExtensionModule.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ExtensionModule';
-    description: 'A loaded kotoba extension module registered through the application extension loader (M3).';
+    description: 'A loadable extension module registered with the Amenominaka application shell.';
     displayName: 'Extension Module';
     icon: {
       type: 'blueprint';
@@ -146,10 +167,10 @@ export interface ExtensionModule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       parentProject: $ObjectMetadata.Link<AmenominakaProject, false>;
@@ -161,9 +182,9 @@ export interface ExtensionModule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AdrReference'
+       *   display name: 'CanonicalTargetId'
        */
-      adrReference: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,9 +218,9 @@ export interface ExtensionModule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'IsLoaded'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isLoaded: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +230,33 @@ export interface ExtensionModule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MilestoneTag'
+       *   display name: 'ModuleName'
        */
-      milestoneTag: $PropertyDef<'string', 'nullable', 'single'>;
+      moduleName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ModuleNamespace'
+       *   display name: 'ModuleVersion'
        */
-      moduleNamespace: $PropertyDef<'string', 'nullable', 'single'>;
+      moduleVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegisteredAt'
+       */
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

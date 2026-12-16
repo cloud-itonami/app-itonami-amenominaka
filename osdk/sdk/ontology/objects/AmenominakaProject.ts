@@ -3,6 +3,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { SceneComposition } from './SceneComposition.js';
 import type { ExtensionModule } from './ExtensionModule.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,24 +20,35 @@ import type {
 
 export namespace AmenominakaProject {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'domainCategory'
+    | 'domainSlug'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isActive'
     | 'isicRev4Code'
+    | 'ontologyVerificationState'
     | 'projectName'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'version';
+    | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly extensionModules: ExtensionModule.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
     readonly sceneCompositions: SceneComposition.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -45,9 +58,9 @@ export namespace AmenominakaProject {
     /**
      *   property status: active
      *
-     *   display name: 'DomainCategory'
+     *   display name: 'DomainSlug'
      */
-    readonly domainCategory: $PropType['string'] | undefined;
+    readonly domainSlug: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,15 +88,33 @@ export namespace AmenominakaProject {
     /**
      *   property status: active
      *
+     *   display name: 'IsActive'
+     */
+    readonly isActive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'IsicRev4Code'
      */
     readonly isicRev4Code: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ProjectName'
      */
     readonly projectName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -96,12 +127,6 @@ export namespace AmenominakaProject {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Version'
-     */
-    readonly version: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -132,7 +157,7 @@ export interface AmenominakaProject extends $ObjectTypeDefinition {
     strictProps: AmenominakaProject.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AmenominakaProject';
-    description: 'Top-level project entity representing the amenominaka app shell and its extension registry.';
+    description: 'Top-level project entity representing a scene composition workspace within the Amenominaka app shell.';
     displayName: 'Amenominaka Project';
     icon: {
       type: 'blueprint';
@@ -141,13 +166,15 @@ export interface AmenominakaProject extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       extensionModules: $ObjectMetadata.Link<ExtensionModule, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
       sceneCompositions: $ObjectMetadata.Link<SceneComposition, true>;
     };
     pluralDisplayName: '';
@@ -157,15 +184,21 @@ export interface AmenominakaProject extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DomainCategory'
+       *   display name: 'DomainSlug'
        */
-      domainCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      domainSlug: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,15 +226,33 @@ export interface AmenominakaProject extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsActive'
+       */
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'IsicRev4Code'
        */
       isicRev4Code: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ProjectName'
        */
       projectName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -214,12 +265,6 @@ export interface AmenominakaProject extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Version'
-       */
-      version: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.AmenominakaProject';
     status: 'ACTIVE';

@@ -17,36 +17,45 @@ import type {
 
 export namespace CameraTimeline {
   export type PropertyKeys =
-    | 'cameraMode'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'durationSeconds'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isLooping'
     | 'keyframeCount'
-    | 'playbackSpeed'
+    | 'ontologyVerificationState'
     | 'recordedAt'
+    | 'repositoryAnchorId'
     | 'timelineName'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly drivingPipeline: $SingleLinkAccessor<RenderPipeline>;
+    readonly parentPipeline: $SingleLinkAccessor<RenderPipeline>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CameraMode'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly cameraMode: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DurationSeconds'
+     */
+    readonly durationSeconds: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -74,21 +83,33 @@ export namespace CameraTimeline {
     /**
      *   property status: active
      *
+     *   display name: 'IsLooping'
+     */
+    readonly isLooping: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'KeyframeCount'
      */
     readonly keyframeCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PlaybackSpeed'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly playbackSpeed: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'RecordedAt'
      */
     readonly recordedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface CameraTimeline extends $ObjectTypeDefinition {
     strictProps: CameraTimeline.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CameraTimeline';
-    description: 'A recorded camera path with keyframes for playback and fly-camera navigation (M8/M9).';
+    description: 'A recorded camera path with keyframes for fly-camera playback and timeline scrubbing.';
     displayName: 'Camera Timeline';
     icon: {
       type: 'blueprint';
@@ -146,13 +167,13 @@ export interface CameraTimeline extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      drivingPipeline: $ObjectMetadata.Link<RenderPipeline, false>;
+      parentPipeline: $ObjectMetadata.Link<RenderPipeline, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,15 +182,21 @@ export interface CameraTimeline extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CameraMode'
+       *   display name: 'CanonicalTargetId'
        */
-      cameraMode: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DurationSeconds'
+       */
+      durationSeconds: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,21 +224,33 @@ export interface CameraTimeline extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsLooping'
+       */
+      isLooping: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'KeyframeCount'
        */
       keyframeCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PlaybackSpeed'
+       *   display name: 'OntologyVerificationState'
        */
-      playbackSpeed: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'RecordedAt'
        */
       recordedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace exportSceneArtifact {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    artifactName: {
+      displayName: 'ArtifactName';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,17 +53,17 @@ export namespace exportSceneArtifact {
       nullable: true;
       type: 'timestamp';
     };
+    exportFormat: {
+      displayName: 'ExportFormat';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     fileSizeBytes: {
       displayName: 'FileSizeBytes';
       multiplicity: false;
       nullable: false;
       type: 'integer';
-    };
-    format: {
-      displayName: 'Format';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     governanceStatus: {
       displayName: 'GovernanceStatus';
@@ -59,10 +71,16 @@ export namespace exportSceneArtifact {
       nullable: false;
       type: 'string';
     };
-    sourceSceneId: {
-      displayName: 'SourceSceneId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -77,18 +95,16 @@ export namespace exportSceneArtifact {
       nullable: false;
       type: 'string';
     };
-    validationPassed: {
-      displayName: 'ValidationPassed';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
   };
 
   /**
-   * Exports the current scene composition to USD or glTF format and runs post-export validation.
+   * Exports a scene composition to glTF or USD format, producing a downloadable artifact.
    */
   export interface Params {
+    readonly artifactName: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -99,25 +115,25 @@ export namespace exportSceneArtifact {
 
     readonly exportedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly fileSizeBytes: ActionParam.PrimitiveType<'integer'>;
+    readonly exportFormat: ActionParam.PrimitiveType<'string'>;
 
-    readonly format: ActionParam.PrimitiveType<'string'>;
+    readonly fileSizeBytes: ActionParam.PrimitiveType<'integer'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly sourceSceneId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly validationPassed?: ActionParam.PrimitiveType<'boolean'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Exports the current scene composition to USD or glTF format and runs post-export validation.
+     * Exports a scene composition to glTF or USD format, producing a downloadable artifact.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: exportSceneArtifact.Params,
@@ -132,29 +148,31 @@ export namespace exportSceneArtifact {
 }
 
 /**
- * Exports the current scene composition to USD or glTF format and runs post-export validation.
+ * Exports a scene composition to glTF or USD format, producing a downloadable artifact.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} artifactName
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"timestamp">} [exportedAt]
+ * @param {ActionParam.PrimitiveType<"string">} exportFormat
  * @param {ActionParam.PrimitiveType<"integer">} fileSizeBytes
- * @param {ActionParam.PrimitiveType<"string">} format
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} sourceSceneId
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"boolean">} [validationPassed]
  */
 export interface exportSceneArtifact extends ActionDefinition<exportSceneArtifact.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'exportSceneArtifact';
-    description: 'Exports the current scene composition to USD or glTF format and runs post-export validation.';
+    description: 'Exports a scene composition to glTF or USD format, producing a downloadable artifact.';
     displayName: 'Export Scene Artifact';
     modifiedEntities: {
       ExportArtifact: {

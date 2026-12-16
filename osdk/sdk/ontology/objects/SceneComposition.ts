@@ -19,19 +19,21 @@ import type {
 
 export namespace SceneComposition {
   export type PropertyKeys =
-    | 'atmosphereEnabled'
-    | 'bimBuildingCount'
+    | 'boundingRadius'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'hasGpuResources'
     | 'lastModified'
+    | 'nodeCount'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'sceneName'
-    | 'terrainEnabled'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'vegetationEnabled';
+    | 'validationDigest';
 
   export interface Links {
     readonly exportArtifacts: ExportArtifact.ObjectSet;
@@ -43,15 +45,15 @@ export namespace SceneComposition {
     /**
      *   property status: active
      *
-     *   display name: 'AtmosphereEnabled'
+     *   display name: 'BoundingRadius'
      */
-    readonly atmosphereEnabled: $PropType['boolean'] | undefined;
+    readonly boundingRadius: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BimBuildingCount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly bimBuildingCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,21 +87,39 @@ export namespace SceneComposition {
     /**
      *   property status: active
      *
+     *   display name: 'HasGpuResources'
+     */
+    readonly hasGpuResources: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'LastModified'
      */
     readonly lastModified: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SceneName'
+     *   display name: 'NodeCount'
      */
-    readonly sceneName: $PropType['string'] | undefined;
+    readonly nodeCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TerrainEnabled'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly terrainEnabled: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SceneName'
+     */
+    readonly sceneName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,12 +132,6 @@ export namespace SceneComposition {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VegetationEnabled'
-     */
-    readonly vegetationEnabled: $PropType['boolean'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -148,7 +162,7 @@ export interface SceneComposition extends $ObjectTypeDefinition {
     strictProps: SceneComposition.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SceneComposition';
-    description: 'A composed scene built from BIM building primitives, terrain, vegetation, and atmosphere layers.';
+    description: 'A scene graph composition containing nodes, materials, and transforms for WebGPU rendering.';
     displayName: 'Scene Composition';
     icon: {
       type: 'blueprint';
@@ -157,10 +171,10 @@ export interface SceneComposition extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       exportArtifacts: $ObjectMetadata.Link<ExportArtifact, true>;
@@ -174,15 +188,15 @@ export interface SceneComposition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AtmosphereEnabled'
+       *   display name: 'BoundingRadius'
        */
-      atmosphereEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      boundingRadius: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BimBuildingCount'
+       *   display name: 'CanonicalTargetId'
        */
-      bimBuildingCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,21 +230,39 @@ export interface SceneComposition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'HasGpuResources'
+       */
+      hasGpuResources: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'LastModified'
        */
       lastModified: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SceneName'
+       *   display name: 'NodeCount'
        */
-      sceneName: $PropertyDef<'string', 'nullable', 'single'>;
+      nodeCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TerrainEnabled'
+       *   display name: 'OntologyVerificationState'
        */
-      terrainEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SceneName'
+       */
+      sceneName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,12 +275,6 @@ export interface SceneComposition extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VegetationEnabled'
-       */
-      vegetationEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
     };
     rid: 'ri.SceneComposition';
     status: 'ACTIVE';
