@@ -18,25 +18,33 @@ import type {
 
 export namespace RenderPipeline {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'frameBudgetMs'
     | 'governanceStatus'
-    | 'lastRenderAt'
-    | 'pipelineStage'
-    | 'postFxEnabled'
+    | 'isActivated'
+    | 'ontologyVerificationState'
+    | 'pipelineName'
+    | 'renderMode'
+    | 'repositoryAnchorId'
+    | 'targetFps'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'webgpuAdapter';
+    | 'validationDigest';
 
   export interface Links {
     readonly cameraTimelines: CameraTimeline.ObjectSet;
-    readonly sourceScene: $SingleLinkAccessor<SceneComposition>;
+    readonly parentScene: $SingleLinkAccessor<SceneComposition>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -64,33 +72,45 @@ export namespace RenderPipeline {
     /**
      *   property status: active
      *
-     *   display name: 'FrameBudgetMs'
-     */
-    readonly frameBudgetMs: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastRenderAt'
+     *   display name: 'IsActivated'
      */
-    readonly lastRenderAt: $PropType['timestamp'] | undefined;
+    readonly isActivated: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PipelineStage'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly pipelineStage: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PostFxEnabled'
+     *   display name: 'PipelineName'
      */
-    readonly postFxEnabled: $PropType['boolean'] | undefined;
+    readonly pipelineName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RenderMode'
+     */
+    readonly renderMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetFps'
+     */
+    readonly targetFps: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -103,12 +123,6 @@ export namespace RenderPipeline {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WebgpuAdapter'
-     */
-    readonly webgpuAdapter: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -139,7 +153,7 @@ export interface RenderPipeline extends $ObjectTypeDefinition {
     strictProps: RenderPipeline.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RenderPipeline';
-    description: 'WebGPU render intermediate representation pipeline including M2 smoke test and post-processing stages.';
+    description: 'A configured render pipeline instance that processes scene compositions through render-IR stages.';
     displayName: 'Render Pipeline';
     icon: {
       type: 'blueprint';
@@ -148,19 +162,25 @@ export interface RenderPipeline extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       cameraTimelines: $ObjectMetadata.Link<CameraTimeline, true>;
-      sourceScene: $ObjectMetadata.Link<SceneComposition, false>;
+      parentScene: $ObjectMetadata.Link<SceneComposition, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -188,33 +208,45 @@ export interface RenderPipeline extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FrameBudgetMs'
-       */
-      frameBudgetMs: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastRenderAt'
+       *   display name: 'IsActivated'
        */
-      lastRenderAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isActivated: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PipelineStage'
+       *   display name: 'OntologyVerificationState'
        */
-      pipelineStage: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PostFxEnabled'
+       *   display name: 'PipelineName'
        */
-      postFxEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      pipelineName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RenderMode'
+       */
+      renderMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetFps'
+       */
+      targetFps: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -227,12 +259,6 @@ export interface RenderPipeline extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WebgpuAdapter'
-       */
-      webgpuAdapter: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.RenderPipeline';
     status: 'ACTIVE';

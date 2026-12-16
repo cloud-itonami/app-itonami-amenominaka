@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-amenominaka under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,7 +128,7 @@ export const objAmenominakaProject = defineObject({
   apiName: "AmenominakaProject",
   displayName: "Amenominaka Project",
   pluralDisplayName: "Amenominaka Projects",
-  description: "Top-level project entity representing the amenominaka app shell and its extension registry.",
+  description: "Top-level project entity representing a scene composition workspace within the Amenominaka app shell.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -92,12 +136,15 @@ export const objAmenominakaProject = defineObject({
     entityId: str(),
     projectName: str(),
     isicRev4Code: str(),
-    domainCategory: str(),
-    version: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    domainSlug: str(),
+    isActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -107,22 +154,24 @@ export const objSceneComposition = defineObject({
   apiName: "SceneComposition",
   displayName: "Scene Composition",
   pluralDisplayName: "Scene Compositions",
-  description: "A composed scene built from BIM building primitives, terrain, vegetation, and atmosphere layers.",
+  description: "A scene graph composition containing nodes, materials, and transforms for WebGPU rendering.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     sceneName: str(),
-    bimBuildingCount: int(),
-    terrainEnabled: bool(),
-    vegetationEnabled: bool(),
-    atmosphereEnabled: bool(),
+    nodeCount: int(),
+    boundingRadius: dbl(),
+    hasGpuResources: bool(),
     lastModified: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -132,69 +181,23 @@ export const objRenderPipeline = defineObject({
   apiName: "RenderPipeline",
   displayName: "Render Pipeline",
   pluralDisplayName: "Render Pipelines",
-  description: "WebGPU render intermediate representation pipeline including M2 smoke test and post-processing stages.",
+  description: "A configured render pipeline instance that processes scene compositions through render-IR stages.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    pipelineStage: str(),
-    webgpuAdapter: str(),
-    postFxEnabled: bool(),
-    frameBudgetMs: dbl(),
-    lastRenderAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objExtensionModule = defineObject({
-  apiName: "ExtensionModule",
-  displayName: "Extension Module",
-  pluralDisplayName: "Extension Modules",
-  description: "A loaded kotoba extension module registered through the application extension loader (M3).",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    moduleNamespace: str(),
-    milestoneTag: str(),
-    loadOrder: int(),
-    isActive: bool(),
-    adrReference: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objExportArtifact = defineObject({
-  apiName: "ExportArtifact",
-  displayName: "Export Artifact",
-  pluralDisplayName: "Export Artifacts",
-  description: "An exported scene artifact in USD or glTF format produced by the export subsystems.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    format: str(),
-    sourceSceneId: str(),
-    fileSizeBytes: int(),
-    exportedAt: ts(),
-    validationPassed: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    pipelineName: str(),
+    renderMode: str(),
+    targetFps: int(),
+    isActivated: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -204,7 +207,7 @@ export const objCameraTimeline = defineObject({
   apiName: "CameraTimeline",
   displayName: "Camera Timeline",
   pluralDisplayName: "Camera Timelines",
-  description: "A recorded camera path with keyframes for playback and fly-camera navigation (M8/M9).",
+  description: "A recorded camera path with keyframes for fly-camera playback and timeline scrubbing.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -212,20 +215,76 @@ export const objCameraTimeline = defineObject({
     entityId: str(),
     timelineName: str(),
     keyframeCount: int(),
-    cameraMode: str(),
-    playbackSpeed: dbl(),
+    durationSeconds: dbl(),
+    isLooping: bool(),
     recordedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkContainsSceneComposition = defineLink({
-  apiName: "containsSceneComposition",
+export const objExtensionModule = defineObject({
+  apiName: "ExtensionModule",
+  displayName: "Extension Module",
+  pluralDisplayName: "Extension Modules",
+  description: "A loadable extension module registered with the Amenominaka application shell.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    moduleName: str(),
+    moduleVersion: str(),
+    isLoaded: bool(),
+    loadOrder: int(),
+    registeredAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objExportArtifact = defineObject({
+  apiName: "ExportArtifact",
+  displayName: "Export Artifact",
+  pluralDisplayName: "Export Artifacts",
+  description: "An exported artifact (glTF, USD, or other format) produced from a scene composition.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    artifactName: str(),
+    exportFormat: str(),
+    fileSizeBytes: int(),
+    exportedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkProjectContainsScene = defineLink({
+  apiName: "projectContainsScene",
   one: {
     object: objAmenominakaProject,
     metadata: {
@@ -247,8 +306,8 @@ export const linkContainsSceneComposition = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkFeedsRenderPipeline = defineLink({
-  apiName: "feedsRenderPipeline",
+export const linkSceneUsesPipeline = defineLink({
+  apiName: "sceneUsesPipeline",
   one: {
     object: objSceneComposition,
     metadata: {
@@ -261,17 +320,40 @@ export const linkFeedsRenderPipeline = defineLink({
   toMany: {
     object: objRenderPipeline,
     metadata: {
-      apiName: "sourceScene",
-      displayName: "sourceScene",
-      pluralDisplayName: "sourceScene",
+      apiName: "parentScene",
+      displayName: "parentScene",
+      pluralDisplayName: "parentScene",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkRegistersExtension = defineLink({
-  apiName: "registersExtension",
+export const linkPipelineRecordsTimeline = defineLink({
+  apiName: "pipelineRecordsTimeline",
+  one: {
+    object: objRenderPipeline,
+    metadata: {
+      apiName: "cameraTimelines",
+      displayName: "cameraTimelines",
+      pluralDisplayName: "cameraTimelines",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objCameraTimeline,
+    metadata: {
+      apiName: "parentPipeline",
+      displayName: "parentPipeline",
+      pluralDisplayName: "parentPipeline",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkProjectLoadsExtension = defineLink({
+  apiName: "projectLoadsExtension",
   one: {
     object: objAmenominakaProject,
     metadata: {
@@ -293,8 +375,8 @@ export const linkRegistersExtension = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkProducesExport = defineLink({
-  apiName: "producesExport",
+export const linkSceneProducesArtifact = defineLink({
+  apiName: "sceneProducesArtifact",
   one: {
     object: objSceneComposition,
     metadata: {
@@ -307,49 +389,72 @@ export const linkProducesExport = defineLink({
   toMany: {
     object: objExportArtifact,
     metadata: {
-      apiName: "sourceScene",
-      displayName: "sourceScene",
-      pluralDisplayName: "sourceScene",
+      apiName: "parentScene",
+      displayName: "parentScene",
+      pluralDisplayName: "parentScene",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkDrivesTimeline = defineLink({
-  apiName: "drivesTimeline",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "amenominakaRenderPipelineToRepositoryAnchor",
   one: {
-    object: objRenderPipeline,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "cameraTimelines",
-      displayName: "cameraTimelines",
-      pluralDisplayName: "cameraTimelines",
+      apiName: "amenominakaRenderPipelineGovernedRecords",
+      displayName: "amenominakaRenderPipelineGovernedRecords",
+      pluralDisplayName: "amenominakaRenderPipelineGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objCameraTimeline,
+    object: objAmenominakaProject,
     metadata: {
-      apiName: "drivingPipeline",
-      displayName: "drivingPipeline",
-      pluralDisplayName: "drivingPipeline",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
 
-export const actionRegisterExtensionModule = defineCreateObjectAction({
-  objectType: objExtensionModule,
-  apiName: "register-extension-module",
-  displayName: "Register Extension Module",
-  description: "Registers a new kotoba extension module into the amenominaka extension loader with milestone tag and load order.",
+export const linkToCanonicalParent = defineLink({
+  apiName: "amenominakaRenderPipelineToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "amenominakaRenderPipelineDomainItems",
+      displayName: "amenominakaRenderPipelineDomainItems",
+      pluralDisplayName: "amenominakaRenderPipelineDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objAmenominakaProject,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionActivateRenderPipeline = defineCreateObjectAction({
+  objectType: objRenderPipeline,
+  apiName: "activate-render-pipeline",
+  displayName: "Activate Render Pipeline",
+  description: "Activates a render pipeline, enabling it to process scene compositions through the WebGPU render-IR stage.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    moduleNamespace: reqStr(),
-    milestoneTag: reqStr(),
-    loadOrder: reqInt(),
+    pipelineName: reqStr(),
+    renderMode: reqStr(),
+    targetFps: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -362,13 +467,13 @@ export const actionComposeScene = defineCreateObjectAction({
   objectType: objSceneComposition,
   apiName: "compose-scene",
   displayName: "Compose Scene",
-  description: "Composes a new scene by assembling BIM building, terrain, vegetation, and atmosphere layers.",
+  description: "Creates or updates a scene composition with nodes, materials, and transform hierarchies.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     sceneName: reqStr(),
-    bimBuildingCount: reqInt(),
-    terrainEnabled: reqBool(),
+    nodeCount: reqInt(),
+    boundingRadius: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -381,12 +486,12 @@ export const actionExportSceneArtifact = defineCreateObjectAction({
   objectType: objExportArtifact,
   apiName: "export-scene-artifact",
   displayName: "Export Scene Artifact",
-  description: "Exports the current scene composition to USD or glTF format and runs post-export validation.",
+  description: "Exports a scene composition to glTF or USD format, producing a downloadable artifact.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    format: reqStr(),
-    sourceSceneId: reqStr(),
+    artifactName: reqStr(),
+    exportFormat: reqStr(),
     fileSizeBytes: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
@@ -400,13 +505,13 @@ export const actionRecordCameraTimeline = defineCreateObjectAction({
   objectType: objCameraTimeline,
   apiName: "record-camera-timeline",
   displayName: "Record Camera Timeline",
-  description: "Records a camera path with keyframes from the current render pipeline view for later playback.",
+  description: "Records a camera path with keyframes for later playback during the render pipeline.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     timelineName: reqStr(),
     keyframeCount: reqInt(),
-    cameraMode: reqStr(),
+    durationSeconds: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -415,17 +520,17 @@ export const actionRecordCameraTimeline = defineCreateObjectAction({
   },
 });
 
-export const actionActivateRenderPipeline = defineCreateObjectAction({
-  objectType: objRenderPipeline,
-  apiName: "activate-render-pipeline",
-  displayName: "Activate Render Pipeline",
-  description: "Activates a render pipeline stage (M2 smoke test, M4 stress, or production) and begins WebGPU frame rendering.",
+export const actionRegisterExtensionModule = defineCreateObjectAction({
+  objectType: objExtensionModule,
+  apiName: "register-extension-module",
+  displayName: "Register Extension Module",
+  description: "Registers a new extension module with the Amenominaka application shell for loading.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    pipelineStage: reqStr(),
-    webgpuAdapter: reqStr(),
-    postFxEnabled: reqBool(),
+    moduleName: reqStr(),
+    moduleVersion: reqStr(),
+    isLoaded: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

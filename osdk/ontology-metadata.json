@@ -2,7 +2,7 @@
   "actionTypes": {
     "activate-render-pipeline": {
       "apiName": "activate-render-pipeline",
-      "description": "Activates a render pipeline stage (M2 smoke test, M4 stress, or production) and begins WebGPU frame rendering.",
+      "description": "Activates a render pipeline, enabling it to process scene compositions through the WebGPU render-IR stage.",
       "displayName": "Activate Render Pipeline",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -65,15 +74,6 @@
             }
           }
         },
-        "frameBudgetMs": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "FrameBudgetMs",
-          "required": false,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -109,30 +109,57 @@
             }
           }
         },
-        "lastRenderAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastRenderAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "pipelineStage": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "PipelineStage",
-          "required": true,
-          "typeClasses": []
-        },
-        "postFxEnabled": {
+        "isActivated": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "PostFxEnabled",
+          "displayName": "IsActivated",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "pipelineName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PipelineName",
+          "required": true,
+          "typeClasses": []
+        },
+        "renderMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RenderMode",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "targetFps": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "TargetFps",
           "required": true,
           "typeClasses": []
         },
@@ -153,15 +180,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "webgpuAdapter": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "WebgpuAdapter",
-          "required": true,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.activate-render-pipeline",
@@ -169,7 +187,7 @@
     },
     "compose-scene": {
       "apiName": "compose-scene",
-      "description": "Composes a new scene by assembling BIM building, terrain, vegetation, and atmosphere layers.",
+      "description": "Creates or updates a scene composition with nodes, materials, and transform hierarchies.",
       "displayName": "Compose Scene",
       "operations": [
         {
@@ -178,22 +196,22 @@
         }
       ],
       "parameters": {
-        "atmosphereEnabled": {
+        "boundingRadius": {
           "dataType": {
-            "type": "boolean"
+            "type": "double"
           },
           "description": "",
-          "displayName": "AtmosphereEnabled",
-          "required": false,
+          "displayName": "BoundingRadius",
+          "required": true,
           "typeClasses": []
         },
-        "bimBuildingCount": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "BimBuildingCount",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -285,12 +303,48 @@
             }
           }
         },
+        "hasGpuResources": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "HasGpuResources",
+          "required": false,
+          "typeClasses": []
+        },
         "lastModified": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "LastModified",
+          "required": false,
+          "typeClasses": []
+        },
+        "nodeCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "NodeCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -303,15 +357,6 @@
           "required": true,
           "typeClasses": []
         },
-        "terrainEnabled": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "TerrainEnabled",
-          "required": true,
-          "typeClasses": []
-        },
         "updatedAt": {
           "dataType": {
             "type": "timestamp"
@@ -329,15 +374,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "vegetationEnabled": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "VegetationEnabled",
-          "required": false,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.compose-scene",
@@ -345,7 +381,7 @@
     },
     "export-scene-artifact": {
       "apiName": "export-scene-artifact",
-      "description": "Exports the current scene composition to USD or glTF format and runs post-export validation.",
+      "description": "Exports a scene composition to glTF or USD format, producing a downloadable artifact.",
       "displayName": "Export Scene Artifact",
       "operations": [
         {
@@ -354,6 +390,24 @@
         }
       ],
       "parameters": {
+        "artifactName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ArtifactName",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -407,6 +461,15 @@
               }
             }
           }
+        },
+        "exportFormat": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExportFormat",
+          "required": true,
+          "typeClasses": []
         },
         "exportedAt": {
           "dataType": {
@@ -426,15 +489,6 @@
           "required": true,
           "typeClasses": []
         },
-        "format": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Format",
-          "required": true,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -470,13 +524,22 @@
             }
           }
         },
-        "sourceSceneId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SourceSceneId",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -496,15 +559,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "validationPassed": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "ValidationPassed",
-          "required": false,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.export-scene-artifact",
@@ -512,7 +566,7 @@
     },
     "record-camera-timeline": {
       "apiName": "record-camera-timeline",
-      "description": "Records a camera path with keyframes from the current render pipeline view for later playback.",
+      "description": "Records a camera path with keyframes for later playback during the render pipeline.",
       "displayName": "Record Camera Timeline",
       "operations": [
         {
@@ -521,13 +575,13 @@
         }
       ],
       "parameters": {
-        "cameraMode": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CameraMode",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -536,6 +590,15 @@
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "durationSeconds": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "DurationSeconds",
           "required": true,
           "typeClasses": []
         },
@@ -619,6 +682,15 @@
             }
           }
         },
+        "isLooping": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsLooping",
+          "required": false,
+          "typeClasses": []
+        },
         "keyframeCount": {
           "dataType": {
             "type": "integer"
@@ -628,12 +700,12 @@
           "required": true,
           "typeClasses": []
         },
-        "playbackSpeed": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "PlaybackSpeed",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -643,6 +715,15 @@
           },
           "description": "",
           "displayName": "RecordedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -679,7 +760,7 @@
     },
     "register-extension-module": {
       "apiName": "register-extension-module",
-      "description": "Registers a new kotoba extension module into the amenominaka extension loader with milestone tag and load order.",
+      "description": "Registers a new extension module with the Amenominaka application shell for loading.",
       "displayName": "Register Extension Module",
       "operations": [
         {
@@ -688,12 +769,12 @@
         }
       ],
       "parameters": {
-        "adrReference": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AdrReference",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -786,13 +867,13 @@
             }
           }
         },
-        "isActive": {
+        "isLoaded": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsActive",
-          "required": false,
+          "displayName": "IsLoaded",
+          "required": true,
           "typeClasses": []
         },
         "loadOrder": {
@@ -801,25 +882,52 @@
           },
           "description": "",
           "displayName": "LoadOrder",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
-        "milestoneTag": {
+        "moduleName": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MilestoneTag",
+          "displayName": "ModuleName",
           "required": true,
           "typeClasses": []
         },
-        "moduleNamespace": {
+        "moduleVersion": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ModuleNamespace",
+          "displayName": "ModuleVersion",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "registeredAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RegisteredAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -847,117 +955,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-amenominaka under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "AmenominakaProject": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -969,7 +1069,7 @@
           "apiName": "sceneCompositions",
           "cardinality": "MANY",
           "displayName": "sceneCompositions",
-          "linkTypeRid": "ri.AmenominakaProject.contains-scene-composition.SceneComposition",
+          "linkTypeRid": "ri.AmenominakaProject.project-contains-scene.SceneComposition",
           "objectTypeApiName": "SceneComposition",
           "status": "ACTIVE"
         },
@@ -977,8 +1077,26 @@
           "apiName": "extensionModules",
           "cardinality": "MANY",
           "displayName": "extensionModules",
-          "linkTypeRid": "ri.AmenominakaProject.registers-extension.ExtensionModule",
+          "linkTypeRid": "ri.AmenominakaProject.project-loads-extension.ExtensionModule",
           "objectTypeApiName": "ExtensionModule",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.amenominaka-render-pipeline-to-repository-anchor.AmenominakaProject",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.amenominaka-render-pipeline-to-canonical-parent.AmenominakaProject",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -986,7 +1104,7 @@
         "aliases": [],
         "apiName": "AmenominakaProject",
         "datasources": [],
-        "description": "Top-level project entity representing the amenominaka app shell and its extension registry.",
+        "description": "Top-level project entity representing a scene composition workspace within the Amenominaka app shell.",
         "displayName": "Amenominaka Project",
         "icon": {
           "color": "#2D72D2",
@@ -996,6 +1114,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AmenominakaProject.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1008,12 +1138,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "domainCategory": {
+          "domainSlug": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DomainCategory",
-            "rid": "ri.AmenominakaProject.domainCategory",
+            "displayName": "DomainSlug",
+            "rid": "ri.AmenominakaProject.domainSlug",
             "status": {
               "type": "active"
             },
@@ -1068,6 +1198,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isActive": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsActive",
+            "rid": "ri.AmenominakaProject.isActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "isicRev4Code": {
             "dataType": {
               "type": "string"
@@ -1080,12 +1222,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AmenominakaProject.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "projectName": {
             "dataType": {
               "type": "string"
             },
             "displayName": "ProjectName",
             "rid": "ri.AmenominakaProject.projectName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AmenominakaProject.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1115,18 +1281,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "version": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Version",
-            "rid": "ri.AmenominakaProject.version",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.AmenominakaProject",
@@ -1138,7 +1292,7 @@
     "CameraTimeline": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1147,11 +1301,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "drivingPipeline",
+          "apiName": "parentPipeline",
           "cardinality": "ONE",
-          "displayName": "drivingPipeline",
+          "displayName": "parentPipeline",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.RenderPipeline.drives-timeline.CameraTimeline",
+          "linkTypeRid": "ri.RenderPipeline.pipeline-records-timeline.CameraTimeline",
           "objectTypeApiName": "RenderPipeline",
           "status": "ACTIVE"
         }
@@ -1160,7 +1314,7 @@
         "aliases": [],
         "apiName": "CameraTimeline",
         "datasources": [],
-        "description": "A recorded camera path with keyframes for playback and fly-camera navigation (M8/M9).",
+        "description": "A recorded camera path with keyframes for fly-camera playback and timeline scrubbing.",
         "displayName": "Camera Timeline",
         "icon": {
           "color": "#2D72D2",
@@ -1170,12 +1324,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "cameraMode": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CameraMode",
-            "rid": "ri.CameraTimeline.cameraMode",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CameraTimeline.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1188,6 +1342,18 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.CameraTimeline.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "durationSeconds": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "DurationSeconds",
+            "rid": "ri.CameraTimeline.durationSeconds",
             "status": {
               "type": "active"
             },
@@ -1242,6 +1408,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isLooping": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsLooping",
+            "rid": "ri.CameraTimeline.isLooping",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "keyframeCount": {
             "dataType": {
               "type": "integer"
@@ -1254,12 +1432,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "playbackSpeed": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "PlaybackSpeed",
-            "rid": "ri.CameraTimeline.playbackSpeed",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CameraTimeline.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1272,6 +1450,18 @@
             },
             "displayName": "RecordedAt",
             "rid": "ri.CameraTimeline.recordedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CameraTimeline.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1324,7 +1514,7 @@
     "ExportArtifact": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1333,11 +1523,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceScene",
+          "apiName": "parentScene",
           "cardinality": "ONE",
-          "displayName": "sourceScene",
+          "displayName": "parentScene",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SceneComposition.produces-export.ExportArtifact",
+          "linkTypeRid": "ri.SceneComposition.scene-produces-artifact.ExportArtifact",
           "objectTypeApiName": "SceneComposition",
           "status": "ACTIVE"
         }
@@ -1346,7 +1536,7 @@
         "aliases": [],
         "apiName": "ExportArtifact",
         "datasources": [],
-        "description": "An exported scene artifact in USD or glTF format produced by the export subsystems.",
+        "description": "An exported artifact (glTF, USD, or other format) produced from a scene composition.",
         "displayName": "Export Artifact",
         "icon": {
           "color": "#2D72D2",
@@ -1356,6 +1546,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "artifactName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ArtifactName",
+            "rid": "ri.ExportArtifact.artifactName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ExportArtifact.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1404,6 +1618,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "exportFormat": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExportFormat",
+            "rid": "ri.ExportArtifact.exportFormat",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "exportedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1428,18 +1654,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "format": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Format",
-            "rid": "ri.ExportArtifact.format",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1452,12 +1666,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceSceneId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceSceneId",
-            "rid": "ri.ExportArtifact.sourceSceneId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ExportArtifact.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ExportArtifact.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1487,18 +1713,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "validationPassed": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "ValidationPassed",
-            "rid": "ri.ExportArtifact.validationPassed",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.ExportArtifact",
@@ -1510,7 +1724,7 @@
     "ExtensionModule": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1523,7 +1737,7 @@
           "cardinality": "ONE",
           "displayName": "parentProject",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.AmenominakaProject.registers-extension.ExtensionModule",
+          "linkTypeRid": "ri.AmenominakaProject.project-loads-extension.ExtensionModule",
           "objectTypeApiName": "AmenominakaProject",
           "status": "ACTIVE"
         }
@@ -1532,7 +1746,7 @@
         "aliases": [],
         "apiName": "ExtensionModule",
         "datasources": [],
-        "description": "A loaded kotoba extension module registered through the application extension loader (M3).",
+        "description": "A loadable extension module registered with the Amenominaka application shell.",
         "displayName": "Extension Module",
         "icon": {
           "color": "#2D72D2",
@@ -1542,12 +1756,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "adrReference": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AdrReference",
-            "rid": "ri.ExtensionModule.adrReference",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ExtensionModule.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1614,12 +1828,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "isLoaded": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsActive",
-            "rid": "ri.ExtensionModule.isActive",
+            "displayName": "IsLoaded",
+            "rid": "ri.ExtensionModule.isLoaded",
             "status": {
               "type": "active"
             },
@@ -1638,24 +1852,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "milestoneTag": {
+          "moduleName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MilestoneTag",
-            "rid": "ri.ExtensionModule.milestoneTag",
+            "displayName": "ModuleName",
+            "rid": "ri.ExtensionModule.moduleName",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "moduleNamespace": {
+          "moduleVersion": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ModuleNamespace",
-            "rid": "ri.ExtensionModule.moduleNamespace",
+            "displayName": "ModuleVersion",
+            "rid": "ri.ExtensionModule.moduleVersion",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ExtensionModule.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registeredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RegisteredAt",
+            "rid": "ri.ExtensionModule.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ExtensionModule.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1696,7 +1946,7 @@
     "RenderPipeline": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1705,11 +1955,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceScene",
+          "apiName": "parentScene",
           "cardinality": "ONE",
-          "displayName": "sourceScene",
+          "displayName": "parentScene",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SceneComposition.feeds-render-pipeline.RenderPipeline",
+          "linkTypeRid": "ri.SceneComposition.scene-uses-pipeline.RenderPipeline",
           "objectTypeApiName": "SceneComposition",
           "status": "ACTIVE"
         },
@@ -1717,7 +1967,7 @@
           "apiName": "cameraTimelines",
           "cardinality": "MANY",
           "displayName": "cameraTimelines",
-          "linkTypeRid": "ri.RenderPipeline.drives-timeline.CameraTimeline",
+          "linkTypeRid": "ri.RenderPipeline.pipeline-records-timeline.CameraTimeline",
           "objectTypeApiName": "CameraTimeline",
           "status": "ACTIVE"
         }
@@ -1726,7 +1976,7 @@
         "aliases": [],
         "apiName": "RenderPipeline",
         "datasources": [],
-        "description": "WebGPU render intermediate representation pipeline including M2 smoke test and post-processing stages.",
+        "description": "A configured render pipeline instance that processes scene compositions through render-IR stages.",
         "displayName": "Render Pipeline",
         "icon": {
           "color": "#2D72D2",
@@ -1736,6 +1986,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RenderPipeline.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1784,18 +2046,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "frameBudgetMs": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "FrameBudgetMs",
-            "rid": "ri.RenderPipeline.frameBudgetMs",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1808,36 +2058,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastRenderAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "LastRenderAt",
-            "rid": "ri.RenderPipeline.lastRenderAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "pipelineStage": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "PipelineStage",
-            "rid": "ri.RenderPipeline.pipelineStage",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "postFxEnabled": {
+          "isActivated": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "PostFxEnabled",
-            "rid": "ri.RenderPipeline.postFxEnabled",
+            "displayName": "IsActivated",
+            "rid": "ri.RenderPipeline.isActivated",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RenderPipeline.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "pipelineName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PipelineName",
+            "rid": "ri.RenderPipeline.pipelineName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "renderMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RenderMode",
+            "rid": "ri.RenderPipeline.renderMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RenderPipeline.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetFps": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "TargetFps",
+            "rid": "ri.RenderPipeline.targetFps",
             "status": {
               "type": "active"
             },
@@ -1867,18 +2153,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "webgpuAdapter": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "WebgpuAdapter",
-            "rid": "ri.RenderPipeline.webgpuAdapter",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.RenderPipeline",
@@ -1890,7 +2164,7 @@
     "SceneComposition": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1903,7 +2177,7 @@
           "cardinality": "ONE",
           "displayName": "parentProject",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.AmenominakaProject.contains-scene-composition.SceneComposition",
+          "linkTypeRid": "ri.AmenominakaProject.project-contains-scene.SceneComposition",
           "objectTypeApiName": "AmenominakaProject",
           "status": "ACTIVE"
         },
@@ -1911,7 +2185,7 @@
           "apiName": "renderPipelines",
           "cardinality": "MANY",
           "displayName": "renderPipelines",
-          "linkTypeRid": "ri.SceneComposition.feeds-render-pipeline.RenderPipeline",
+          "linkTypeRid": "ri.SceneComposition.scene-uses-pipeline.RenderPipeline",
           "objectTypeApiName": "RenderPipeline",
           "status": "ACTIVE"
         },
@@ -1919,7 +2193,7 @@
           "apiName": "exportArtifacts",
           "cardinality": "MANY",
           "displayName": "exportArtifacts",
-          "linkTypeRid": "ri.SceneComposition.produces-export.ExportArtifact",
+          "linkTypeRid": "ri.SceneComposition.scene-produces-artifact.ExportArtifact",
           "objectTypeApiName": "ExportArtifact",
           "status": "ACTIVE"
         }
@@ -1928,7 +2202,7 @@
         "aliases": [],
         "apiName": "SceneComposition",
         "datasources": [],
-        "description": "A composed scene built from BIM building primitives, terrain, vegetation, and atmosphere layers.",
+        "description": "A scene graph composition containing nodes, materials, and transforms for WebGPU rendering.",
         "displayName": "Scene Composition",
         "icon": {
           "color": "#2D72D2",
@@ -1938,24 +2212,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "atmosphereEnabled": {
+          "boundingRadius": {
             "dataType": {
-              "type": "boolean"
+              "type": "double"
             },
-            "displayName": "AtmosphereEnabled",
-            "rid": "ri.SceneComposition.atmosphereEnabled",
+            "displayName": "BoundingRadius",
+            "rid": "ri.SceneComposition.boundingRadius",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "bimBuildingCount": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "BimBuildingCount",
-            "rid": "ri.SceneComposition.bimBuildingCount",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SceneComposition.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2022,6 +2296,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "hasGpuResources": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "HasGpuResources",
+            "rid": "ri.SceneComposition.hasGpuResources",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "lastModified": {
             "dataType": {
               "type": "timestamp"
@@ -2034,24 +2320,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sceneName": {
+          "nodeCount": {
             "dataType": {
-              "type": "string"
+              "type": "integer"
             },
-            "displayName": "SceneName",
-            "rid": "ri.SceneComposition.sceneName",
+            "displayName": "NodeCount",
+            "rid": "ri.SceneComposition.nodeCount",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "terrainEnabled": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "TerrainEnabled",
-            "rid": "ri.SceneComposition.terrainEnabled",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SceneComposition.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SceneComposition.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sceneName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SceneName",
+            "rid": "ri.SceneComposition.sceneName",
             "status": {
               "type": "active"
             },
@@ -2081,18 +2391,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "vegetationEnabled": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "VegetationEnabled",
-            "rid": "ri.SceneComposition.vegetationEnabled",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.SceneComposition",
@@ -2100,54 +2398,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "amenominakaRenderPipelineGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "amenominakaRenderPipelineGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.amenominaka-render-pipeline-to-repository-anchor.AmenominakaProject",
+          "objectTypeApiName": "AmenominakaProject",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "amenominakaRenderPipelineDomainItems",
+          "cardinality": "MANY",
+          "displayName": "amenominakaRenderPipelineDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.amenominaka-render-pipeline-to-canonical-parent.AmenominakaProject",
+          "objectTypeApiName": "AmenominakaProject",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiAmenominaka",
-    "description": "Ontology for the kotoba amenominaka app shell, extension loader, scene composition, render pipeline, and export subsystems.",
-    "displayName": "Amenominaka App Shell Ontology",
+    "description": "Governed ontology for the Amenominaka app-shell scene composition, render pipeline, camera timeline, extension modules, and export artifacts used in the kotoba WebGPU rendering stack.",
+    "displayName": "Amenominaka Render Pipeline Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-amenominaka-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

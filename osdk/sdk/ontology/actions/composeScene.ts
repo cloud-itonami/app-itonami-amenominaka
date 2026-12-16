@@ -11,17 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace composeScene {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    atmosphereEnabled: {
-      displayName: 'AtmosphereEnabled';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    bimBuildingCount: {
-      displayName: 'BimBuildingCount';
+    boundingRadius: {
+      displayName: 'BoundingRadius';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'double';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -53,23 +53,41 @@ export namespace composeScene {
       nullable: false;
       type: 'string';
     };
+    hasGpuResources: {
+      displayName: 'HasGpuResources';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
     lastModified: {
       displayName: 'LastModified';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
+    nodeCount: {
+      displayName: 'NodeCount';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     sceneName: {
       displayName: 'SceneName';
       multiplicity: false;
       nullable: false;
       type: 'string';
-    };
-    terrainEnabled: {
-      displayName: 'TerrainEnabled';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -83,21 +101,15 @@ export namespace composeScene {
       nullable: false;
       type: 'string';
     };
-    vegetationEnabled: {
-      displayName: 'VegetationEnabled';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
   };
 
   /**
-   * Composes a new scene by assembling BIM building, terrain, vegetation, and atmosphere layers.
+   * Creates or updates a scene composition with nodes, materials, and transform hierarchies.
    */
   export interface Params {
-    readonly atmosphereEnabled?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly boundingRadius: ActionParam.PrimitiveType<'double'>;
 
-    readonly bimBuildingCount: ActionParam.PrimitiveType<'integer'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -109,23 +121,27 @@ export namespace composeScene {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly hasGpuResources?: ActionParam.PrimitiveType<'boolean'> | null;
+
     readonly lastModified?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly sceneName: ActionParam.PrimitiveType<'string'>;
+    readonly nodeCount: ActionParam.PrimitiveType<'integer'>;
 
-    readonly terrainEnabled: ActionParam.PrimitiveType<'boolean'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sceneName: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly vegetationEnabled?: ActionParam.PrimitiveType<'boolean'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Composes a new scene by assembling BIM building, terrain, vegetation, and atmosphere layers.
+     * Creates or updates a scene composition with nodes, materials, and transform hierarchies.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: composeScene.Params,
@@ -140,30 +156,32 @@ export namespace composeScene {
 }
 
 /**
- * Composes a new scene by assembling BIM building, terrain, vegetation, and atmosphere layers.
+ * Creates or updates a scene composition with nodes, materials, and transform hierarchies.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"boolean">} [atmosphereEnabled]
- * @param {ActionParam.PrimitiveType<"integer">} bimBuildingCount
+ * @param {ActionParam.PrimitiveType<"double">} boundingRadius
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"boolean">} [hasGpuResources]
  * @param {ActionParam.PrimitiveType<"timestamp">} [lastModified]
+ * @param {ActionParam.PrimitiveType<"integer">} nodeCount
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} sceneName
- * @param {ActionParam.PrimitiveType<"boolean">} terrainEnabled
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"boolean">} [vegetationEnabled]
  */
 export interface composeScene extends ActionDefinition<composeScene.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'composeScene';
-    description: 'Composes a new scene by assembling BIM building, terrain, vegetation, and atmosphere layers.';
+    description: 'Creates or updates a scene composition with nodes, materials, and transform hierarchies.';
     displayName: 'Compose Scene';
     modifiedEntities: {
       SceneComposition: {

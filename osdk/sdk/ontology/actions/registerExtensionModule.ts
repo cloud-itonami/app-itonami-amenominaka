@@ -11,8 +11,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerExtensionModule {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    adrReference: {
-      displayName: 'AdrReference';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -47,28 +47,46 @@ export namespace registerExtensionModule {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
+    isLoaded: {
+      displayName: 'IsLoaded';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'boolean';
     };
     loadOrder: {
       displayName: 'LoadOrder';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'integer';
     };
-    milestoneTag: {
-      displayName: 'MilestoneTag';
+    moduleName: {
+      displayName: 'ModuleName';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    moduleNamespace: {
-      displayName: 'ModuleNamespace';
+    moduleVersion: {
+      displayName: 'ModuleVersion';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    registeredAt: {
+      displayName: 'RegisteredAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,10 +104,10 @@ export namespace registerExtensionModule {
   };
 
   /**
-   * Registers a new kotoba extension module into the amenominaka extension loader with milestone tag and load order.
+   * Registers a new extension module with the Amenominaka application shell for loading.
    */
   export interface Params {
-    readonly adrReference?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,13 +119,19 @@ export namespace registerExtensionModule {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isLoaded: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly loadOrder: ActionParam.PrimitiveType<'integer'>;
+    readonly loadOrder?: ActionParam.PrimitiveType<'integer'> | null;
 
-    readonly milestoneTag: ActionParam.PrimitiveType<'string'>;
+    readonly moduleName: ActionParam.PrimitiveType<'string'>;
 
-    readonly moduleNamespace: ActionParam.PrimitiveType<'string'>;
+    readonly moduleVersion: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly registeredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace registerExtensionModule {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new kotoba extension module into the amenominaka extension loader with milestone tag and load order.
+     * Registers a new extension module with the Amenominaka application shell for loading.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerExtensionModule.Params,
@@ -132,29 +156,32 @@ export namespace registerExtensionModule {
 }
 
 /**
- * Registers a new kotoba extension module into the amenominaka extension loader with milestone tag and load order.
+ * Registers a new extension module with the Amenominaka application shell for loading.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [adrReference]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"integer">} loadOrder
- * @param {ActionParam.PrimitiveType<"string">} milestoneTag
- * @param {ActionParam.PrimitiveType<"string">} moduleNamespace
+ * @param {ActionParam.PrimitiveType<"boolean">} isLoaded
+ * @param {ActionParam.PrimitiveType<"integer">} [loadOrder]
+ * @param {ActionParam.PrimitiveType<"string">} moduleName
+ * @param {ActionParam.PrimitiveType<"string">} moduleVersion
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [registeredAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerExtensionModule extends ActionDefinition<registerExtensionModule.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerExtensionModule';
-    description: 'Registers a new kotoba extension module into the amenominaka extension loader with milestone tag and load order.';
+    description: 'Registers a new extension module with the Amenominaka application shell for loading.';
     displayName: 'Register Extension Module';
     modifiedEntities: {
       ExtensionModule: {

@@ -1,5 +1,5 @@
 export type $ExpectedClientVersion = '2.96.0';
-export const $osdkMetadata = { extraUserAgent: '@itonami/amenominaka-app-shell-osdk/1' };
+export const $osdkMetadata = { extraUserAgent: '@itonami/amenominaka-render-pipeline-osdk/1' };
 
 export const $ontologyRid = 'ri.ontology.main.ontology.cloud-itonami-app-itonami-amenominaka-v1';
 /**

@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recordCameraTimeline {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    cameraMode: {
-      displayName: 'CameraMode';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -22,6 +22,12 @@ export namespace recordCameraTimeline {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    durationSeconds: {
+      displayName: 'DurationSeconds';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -47,23 +53,35 @@ export namespace recordCameraTimeline {
       nullable: false;
       type: 'string';
     };
+    isLooping: {
+      displayName: 'IsLooping';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
     keyframeCount: {
       displayName: 'KeyframeCount';
       multiplicity: false;
       nullable: false;
       type: 'integer';
     };
-    playbackSpeed: {
-      displayName: 'PlaybackSpeed';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
     };
     recordedAt: {
       displayName: 'RecordedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     timelineName: {
       displayName: 'TimelineName';
@@ -86,12 +104,14 @@ export namespace recordCameraTimeline {
   };
 
   /**
-   * Records a camera path with keyframes from the current render pipeline view for later playback.
+   * Records a camera path with keyframes for later playback during the render pipeline.
    */
   export interface Params {
-    readonly cameraMode: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly durationSeconds: ActionParam.PrimitiveType<'double'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -101,11 +121,15 @@ export namespace recordCameraTimeline {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly isLooping?: ActionParam.PrimitiveType<'boolean'> | null;
+
     readonly keyframeCount: ActionParam.PrimitiveType<'integer'>;
 
-    readonly playbackSpeed?: ActionParam.PrimitiveType<'double'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly recordedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly timelineName: ActionParam.PrimitiveType<'string'>;
 
@@ -117,7 +141,7 @@ export namespace recordCameraTimeline {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Records a camera path with keyframes from the current render pipeline view for later playback.
+     * Records a camera path with keyframes for later playback during the render pipeline.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordCameraTimeline.Params,
@@ -132,21 +156,24 @@ export namespace recordCameraTimeline {
 }
 
 /**
- * Records a camera path with keyframes from the current render pipeline view for later playback.
+ * Records a camera path with keyframes for later playback during the render pipeline.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} cameraMode
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"double">} durationSeconds
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"boolean">} [isLooping]
  * @param {ActionParam.PrimitiveType<"integer">} keyframeCount
- * @param {ActionParam.PrimitiveType<"double">} [playbackSpeed]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"timestamp">} [recordedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} timelineName
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -154,7 +181,7 @@ export namespace recordCameraTimeline {
 export interface recordCameraTimeline extends ActionDefinition<recordCameraTimeline.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordCameraTimeline';
-    description: 'Records a camera path with keyframes from the current render pipeline view for later playback.';
+    description: 'Records a camera path with keyframes for later playback during the render pipeline.';
     displayName: 'Record Camera Timeline';
     modifiedEntities: {
       CameraTimeline: {

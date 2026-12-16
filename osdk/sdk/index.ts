@@ -15,6 +15,8 @@ export {
   CameraTimeline,
   ExportArtifact,
   ExtensionModule,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   RenderPipeline,
   SceneComposition,
 } from './ontology/objects.js';

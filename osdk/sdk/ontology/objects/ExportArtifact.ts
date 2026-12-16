@@ -17,24 +17,38 @@ import type {
 
 export namespace ExportArtifact {
   export type PropertyKeys =
+    | 'artifactName'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'exportedAt'
+    | 'exportFormat'
     | 'fileSizeBytes'
-    | 'format'
     | 'governanceStatus'
-    | 'sourceSceneId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'validationPassed';
+    | 'validationDigest';
 
   export interface Links {
-    readonly sourceScene: $SingleLinkAccessor<SceneComposition>;
+    readonly parentScene: $SingleLinkAccessor<SceneComposition>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ArtifactName'
+     */
+    readonly artifactName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,15 +82,15 @@ export namespace ExportArtifact {
     /**
      *   property status: active
      *
-     *   display name: 'FileSizeBytes'
+     *   display name: 'ExportFormat'
      */
-    readonly fileSizeBytes: $PropType['integer'] | undefined;
+    readonly exportFormat: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Format'
+     *   display name: 'FileSizeBytes'
      */
-    readonly format: $PropType['string'] | undefined;
+    readonly fileSizeBytes: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -86,9 +100,15 @@ export namespace ExportArtifact {
     /**
      *   property status: active
      *
-     *   display name: 'SourceSceneId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sourceSceneId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -101,12 +121,6 @@ export namespace ExportArtifact {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ValidationPassed'
-     */
-    readonly validationPassed: $PropType['boolean'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,7 +151,7 @@ export interface ExportArtifact extends $ObjectTypeDefinition {
     strictProps: ExportArtifact.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ExportArtifact';
-    description: 'An exported scene artifact in USD or glTF format produced by the export subsystems.';
+    description: 'An exported artifact (glTF, USD, or other format) produced from a scene composition.';
     displayName: 'Export Artifact';
     icon: {
       type: 'blueprint';
@@ -146,18 +160,30 @@ export interface ExportArtifact extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceScene: $ObjectMetadata.Link<SceneComposition, false>;
+      parentScene: $ObjectMetadata.Link<SceneComposition, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ArtifactName'
+       */
+      artifactName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,15 +217,15 @@ export interface ExportArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FileSizeBytes'
+       *   display name: 'ExportFormat'
        */
-      fileSizeBytes: $PropertyDef<'integer', 'nullable', 'single'>;
+      exportFormat: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Format'
+       *   display name: 'FileSizeBytes'
        */
-      format: $PropertyDef<'string', 'nullable', 'single'>;
+      fileSizeBytes: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,9 +235,15 @@ export interface ExportArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SourceSceneId'
+       *   display name: 'OntologyVerificationState'
        */
-      sourceSceneId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -224,12 +256,6 @@ export interface ExportArtifact extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ValidationPassed'
-       */
-      validationPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
     };
     rid: 'ri.ExportArtifact';
     status: 'ACTIVE';

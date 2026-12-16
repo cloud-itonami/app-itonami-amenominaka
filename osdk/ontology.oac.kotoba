@@ -2,115 +2,135 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.amenominakaappshell.ontology
+(ontology cloud.itonami.amenominakarenderpipeline.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-amenominaka")
-  (:iri-base "https://itonami.cloud/ns/amenominaka-app-shell#")
+  (:iri-base "https://itonami.cloud/ns/amenominaka-render-pipeline#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :amenominaka-app-shell/AmenominakaProject
+  (class :amenominaka-render-pipeline/AmenominakaProject
     (:extends [:kotoba/Resource])
-    (:implements [:amenominaka-app-shell/DomainGovernedArtifact])
-    (:primary-key :amenominaka-app-shell/entityId)
-    (:required [:amenominaka-app-shell/entityId :amenominaka-app-shell/projectName :amenominaka-app-shell/isicRev4Code :amenominaka-app-shell/domainCategory :amenominaka-app-shell/version])
-    (:invariant "Every AmenominakaProject must carry a valid ISIC Rev.4 code and a non-empty domainCategory.")
-    (:meaning "Root aggregate boundary for the app shell project and its extension registry."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :amenominaka-render-pipeline/entityId)
+    (:required [:amenominaka-render-pipeline/entityId :amenominaka-render-pipeline/projectName :amenominaka-render-pipeline/isicRev4Code :amenominaka-render-pipeline/domainSlug :amenominaka-render-pipeline/isActive])
+    (:invariant "nodeCount >= 0 AND every node has exactly one parent or is a root node")
+    (:meaning "Enforces that every SceneComposition maintains a valid acyclic scene graph with no orphaned nodes."))
 
-  (class :amenominaka-app-shell/SceneComposition
+  (class :amenominaka-render-pipeline/SceneComposition
     (:extends [:kotoba/Resource])
-    (:implements [:amenominaka-app-shell/DomainGovernedArtifact])
-    (:primary-key :amenominaka-app-shell/entityId)
-    (:required [:amenominaka-app-shell/entityId :amenominaka-app-shell/sceneName :amenominaka-app-shell/bimBuildingCount :amenominaka-app-shell/terrainEnabled :amenominaka-app-shell/vegetationEnabled :amenominaka-app-shell/atmosphereEnabled :amenominaka-app-shell/lastModified])
-    (:invariant "A SceneComposition must reference at least one BIM building primitive before export is permitted.")
-    (:meaning "Composed scene aggregate that assembles BIM, terrain, vegetation, and atmosphere sub-scenes."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :amenominaka-render-pipeline/entityId)
+    (:required [:amenominaka-render-pipeline/entityId :amenominaka-render-pipeline/sceneName :amenominaka-render-pipeline/nodeCount :amenominaka-render-pipeline/boundingRadius :amenominaka-render-pipeline/hasGpuResources :amenominaka-render-pipeline/lastModified])
+    (:invariant "isActivated == true implies validationDigest is non-empty")
+    (:meaning "Guards render pipeline activation to prevent activation of pipelines with unresolved validation digests."))
 
-  (class :amenominaka-app-shell/RenderPipeline
+  (class :amenominaka-render-pipeline/RenderPipeline
     (:extends [:kotoba/Resource])
-    (:implements [:amenominaka-app-shell/DomainGovernedArtifact])
-    (:primary-key :amenominaka-app-shell/entityId)
-    (:required [:amenominaka-app-shell/entityId :amenominaka-app-shell/pipelineStage :amenominaka-app-shell/webgpuAdapter :amenominaka-app-shell/postFxEnabled :amenominaka-app-shell/frameBudgetMs :amenominaka-app-shell/lastRenderAt])
-    (:invariant "A RenderPipeline must be linked to exactly one SceneComposition as its source scene.")
-    (:meaning "WebGPU render intermediate representation pipeline that consumes scene composition and produces frames."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :amenominaka-render-pipeline/entityId)
+    (:required [:amenominaka-render-pipeline/entityId :amenominaka-render-pipeline/pipelineName :amenominaka-render-pipeline/renderMode :amenominaka-render-pipeline/targetFps :amenominaka-render-pipeline/isActivated])
+    (:invariant "for all consecutive keyframes k[i], k[i+1]: k[i].recordedAt <= k[i+1].recordedAt")
+    (:meaning "Ensures camera timeline keyframes are monotonically ordered by recordedAt timestamp."))
 
-  (class :amenominaka-app-shell/ExtensionModule
+  (class :amenominaka-render-pipeline/CameraTimeline
     (:extends [:kotoba/Resource])
-    (:implements [:amenominaka-app-shell/DomainGovernedArtifact])
-    (:primary-key :amenominaka-app-shell/entityId)
-    (:required [:amenominaka-app-shell/entityId :amenominaka-app-shell/moduleNamespace :amenominaka-app-shell/milestoneTag :amenominaka-app-shell/loadOrder :amenominaka-app-shell/isActive :amenominaka-app-shell/adrReference])
-    (:invariant "Each ExtensionModule must have a unique moduleNamespace and a valid ADR milestone tag.")
-    (:meaning "Extension loader unit that registers a kotoba namespace into the application at a defined milestone."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :amenominaka-render-pipeline/entityId)
+    (:required [:amenominaka-render-pipeline/entityId :amenominaka-render-pipeline/timelineName :amenominaka-render-pipeline/keyframeCount :amenominaka-render-pipeline/durationSeconds :amenominaka-render-pipeline/isLooping :amenominaka-render-pipeline/recordedAt])
+    (:invariant "for all loaded modules m[i], m[j] where loadOrder[i] < loadOrder[j]: m[i] does not depend on m[j]")
+    (:meaning "Enforces deterministic module load ordering to prevent circular dependency failures."))
 
-  (class :amenominaka-app-shell/ExportArtifact
+  (class :amenominaka-render-pipeline/ExtensionModule
     (:extends [:kotoba/Resource])
-    (:implements [:amenominaka-app-shell/DomainGovernedArtifact])
-    (:primary-key :amenominaka-app-shell/entityId)
-    (:required [:amenominaka-app-shell/entityId :amenominaka-app-shell/format :amenominaka-app-shell/sourceSceneId :amenominaka-app-shell/fileSizeBytes :amenominaka-app-shell/exportedAt :amenominaka-app-shell/validationPassed])
-    (:invariant "An ExportArtifact must reference a sourceSceneId that resolves to an existing SceneComposition.")
-    (:meaning "Immutable export output in USD or glTF format derived from a scene composition."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :amenominaka-render-pipeline/entityId)
+    (:required [:amenominaka-render-pipeline/entityId :amenominaka-render-pipeline/moduleName :amenominaka-render-pipeline/moduleVersion :amenominaka-render-pipeline/isLoaded :amenominaka-render-pipeline/loadOrder :amenominaka-render-pipeline/registeredAt])
+    (:invariant "egressPermitted == false implies exportArtifact is not accessible outside the governance boundary")
+    (:meaning "Enforces the ADR-2608130100 egress posture on export artifacts."))
 
-  (class :amenominaka-app-shell/CameraTimeline
+  (class :amenominaka-render-pipeline/ExportArtifact
     (:extends [:kotoba/Resource])
-    (:implements [:amenominaka-app-shell/DomainGovernedArtifact])
-    (:primary-key :amenominaka-app-shell/entityId)
-    (:required [:amenominaka-app-shell/entityId :amenominaka-app-shell/timelineName :amenominaka-app-shell/keyframeCount :amenominaka-app-shell/cameraMode :amenominaka-app-shell/playbackSpeed :amenominaka-app-shell/recordedAt])
-    (:invariant "A CameraTimeline must contain at least two keyframes to enable playback.")
-    (:meaning "Recorded camera path with keyframes enabling path-follow and free-fly playback modes."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :amenominaka-render-pipeline/entityId)
+    (:required [:amenominaka-render-pipeline/entityId :amenominaka-render-pipeline/artifactName :amenominaka-render-pipeline/exportFormat :amenominaka-render-pipeline/fileSizeBytes :amenominaka-render-pipeline/exportedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An exported artifact (glTF, USD, or other format) produced from a scene composition."))
 
-  (relation :amenominaka-app-shell/containsSceneComposition
-    (:from :amenominaka-app-shell/AmenominakaProject)
-    (:to :amenominaka-app-shell/SceneComposition)
-    (:foreign-key :amenominaka-app-shell/entityId))
+  (relation :amenominaka-render-pipeline/projectContainsScene
+    (:from :amenominaka-render-pipeline/AmenominakaProject)
+    (:to :amenominaka-render-pipeline/SceneComposition)
+    (:foreign-key :amenominaka-render-pipeline/entityId))
 
-  (relation :amenominaka-app-shell/feedsRenderPipeline
-    (:from :amenominaka-app-shell/SceneComposition)
-    (:to :amenominaka-app-shell/RenderPipeline)
-    (:foreign-key :amenominaka-app-shell/entityId))
+  (relation :amenominaka-render-pipeline/sceneUsesPipeline
+    (:from :amenominaka-render-pipeline/SceneComposition)
+    (:to :amenominaka-render-pipeline/RenderPipeline)
+    (:foreign-key :amenominaka-render-pipeline/entityId))
 
-  (relation :amenominaka-app-shell/registersExtension
-    (:from :amenominaka-app-shell/AmenominakaProject)
-    (:to :amenominaka-app-shell/ExtensionModule)
-    (:foreign-key :amenominaka-app-shell/entityId))
+  (relation :amenominaka-render-pipeline/pipelineRecordsTimeline
+    (:from :amenominaka-render-pipeline/RenderPipeline)
+    (:to :amenominaka-render-pipeline/CameraTimeline)
+    (:foreign-key :amenominaka-render-pipeline/entityId))
 
-  (relation :amenominaka-app-shell/producesExport
-    (:from :amenominaka-app-shell/SceneComposition)
-    (:to :amenominaka-app-shell/ExportArtifact)
-    (:foreign-key :amenominaka-app-shell/entityId))
+  (relation :amenominaka-render-pipeline/projectLoadsExtension
+    (:from :amenominaka-render-pipeline/AmenominakaProject)
+    (:to :amenominaka-render-pipeline/ExtensionModule)
+    (:foreign-key :amenominaka-render-pipeline/entityId))
 
-  (relation :amenominaka-app-shell/drivesTimeline
-    (:from :amenominaka-app-shell/RenderPipeline)
-    (:to :amenominaka-app-shell/CameraTimeline)
-    (:foreign-key :amenominaka-app-shell/entityId))
+  (relation :amenominaka-render-pipeline/sceneProducesArtifact
+    (:from :amenominaka-render-pipeline/SceneComposition)
+    (:to :amenominaka-render-pipeline/ExportArtifact)
+    (:foreign-key :amenominaka-render-pipeline/entityId))
 
-  (action :amenominaka-app-shell/register-extension-module
-    (:target :amenominaka-app-shell/ExtensionModule)
+  (cross-relation :amenominaka-render-pipeline/amenominakaRenderPipelineToRepositoryAnchor
+    (:from :amenominaka-render-pipeline/AmenominakaProject)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :amenominaka-render-pipeline/repositoryAnchorId))
+
+  (cross-relation :amenominaka-render-pipeline/amenominakaRenderPipelineToCanonicalParent
+    (:from :amenominaka-render-pipeline/AmenominakaProject)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :amenominaka-render-pipeline/canonicalTargetId))
+
+  (action :amenominaka-render-pipeline/activate-render-pipeline
+    (:target :amenominaka-render-pipeline/RenderPipeline)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Registers a new kotoba extension module into the amenominaka extension loader with milestone tag and load order."))
+    (:meaning "Activates a render pipeline, enabling it to process scene compositions through the WebGPU render-IR stage."))
 
-  (action :amenominaka-app-shell/compose-scene
-    (:target :amenominaka-app-shell/SceneComposition)
+  (action :amenominaka-render-pipeline/compose-scene
+    (:target :amenominaka-render-pipeline/SceneComposition)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Composes a new scene by assembling BIM building, terrain, vegetation, and atmosphere layers."))
+    (:meaning "Creates or updates a scene composition with nodes, materials, and transform hierarchies."))
 
-  (action :amenominaka-app-shell/export-scene-artifact
-    (:target :amenominaka-app-shell/ExportArtifact)
+  (action :amenominaka-render-pipeline/export-scene-artifact
+    (:target :amenominaka-render-pipeline/ExportArtifact)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Exports the current scene composition to USD or glTF format and runs post-export validation."))
+    (:meaning "Exports a scene composition to glTF or USD format, producing a downloadable artifact."))
 
-  (action :amenominaka-app-shell/record-camera-timeline
-    (:target :amenominaka-app-shell/CameraTimeline)
+  (action :amenominaka-render-pipeline/record-camera-timeline
+    (:target :amenominaka-render-pipeline/CameraTimeline)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Records a camera path with keyframes from the current render pipeline view for later playback."))
+    (:meaning "Records a camera path with keyframes for later playback during the render pipeline."))
 
-  (action :amenominaka-app-shell/activate-render-pipeline
-    (:target :amenominaka-app-shell/RenderPipeline)
+  (action :amenominaka-render-pipeline/register-extension-module
+    (:target :amenominaka-render-pipeline/ExtensionModule)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Activates a render pipeline stage (M2 smoke test, M4 stress, or production) and begins WebGPU frame rendering."))
+    (:meaning "Registers a new extension module with the Amenominaka application shell for loading."))
 
 )
